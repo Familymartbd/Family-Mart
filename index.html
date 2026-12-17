@@ -90,13 +90,15 @@
   <!-- Main Content -->
   <main class="max-w-5xl mx-auto px-4 py-4 space-y-5">
     <!-- Hero Offer Banner Slider -->
-    <section class="relative overflow-hidden brand-gradient text-white rounded-3xl p-6 shadow-md">
-      <div id="hero-slide-content">
+    <section id="hero-banner-section" class="relative overflow-hidden brand-gradient text-white rounded-3xl p-6 shadow-md min-h-[168px] flex flex-col justify-between">
+      <img id="hero-banner-bg-img" src="" alt="" class="hidden absolute inset-0 w-full h-full object-cover opacity-35 pointer-events-none" />
+      <div id="hero-banner-overlay" class="hidden absolute inset-0 bg-gradient-to-r from-brand-tealDark/90 via-brand-teal/75 to-transparent pointer-events-none"></div>
+      <div id="hero-slide-content" class="relative z-10">
         <span id="hero-badge" class="inline-block bg-white/15 text-white text-[11px] font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full mb-3">FAMILY MART OFFER</span>
         <h1 id="hero-title" class="text-xl sm:text-2xl font-extrabold leading-snug">International GPay ও বিকাশ পেমেন্ট সুবিধা</h1>
         <p id="hero-subtitle" class="text-xs sm:text-sm text-teal-50/90 mt-1.5 max-w-xl">দেশ ও বিদেশ থেকে যেকোনো সময় অর্ডার করুন আপনার প্রিয়জনের জন্য</p>
       </div>
-      <div id="hero-dots" class="flex items-center justify-center gap-2 mt-5"></div>
+      <div id="hero-dots" class="relative z-10 flex items-center justify-center gap-2 mt-5"></div>
     </section>
 
     <!-- Category Filter -->
@@ -224,7 +226,10 @@
             <button onclick="changeDetailQty(1)" class="w-7 h-7 rounded-xl bg-brand-teal font-extrabold text-white">+</button>
           </div>
         </div>
-        <div id="detail-desc" class="bg-white border border-slate-100 rounded-2xl p-3.5 text-xs sm:text-sm text-slate-600"></div>
+        <div class="bg-white border border-slate-100 rounded-2xl p-3.5 space-y-1">
+          <p class="text-xs font-extrabold text-brand-tealDark">পণ্যের বিস্তারিত বিবরণ</p>
+          <p id="detail-desc" class="text-xs sm:text-sm text-slate-600 leading-relaxed whitespace-pre-line"></p>
+        </div>
       </div>
       <div class="p-3.5 bg-white border-t border-slate-100 grid grid-cols-2 gap-3">
         <button onclick="addDetailToCart(false)" class="bg-brand-tealLight text-brand-teal font-extrabold text-sm py-3 rounded-2xl">🛍️ কার্টে যোগ করুন</button>
@@ -358,24 +363,61 @@
       </div>
 
       <div id="admin-tab-products" class="hidden space-y-4">
-        <form onsubmit="addNewProduct(event)" class="bg-white p-4 rounded-2xl shadow-sm border border-brand-teal/15 grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-          <input id="new-prod-name" required placeholder="পণ্যের নাম" class="px-3 py-2 rounded-xl border border-slate-200 text-xs outline-none focus:border-brand-teal" />
-          <input id="new-prod-category" required placeholder="ক্যাটাগরি" class="px-3 py-2 rounded-xl border border-slate-200 text-xs outline-none focus:border-brand-teal" />
-          <input id="new-prod-unit" required placeholder="ইউনিট (যেমন: ১ কেজি)" class="px-3 py-2 rounded-xl border border-slate-200 text-xs outline-none focus:border-brand-teal" />
-          <input id="new-prod-cost" type="number" required placeholder="ক্রয়মূল্য (৳)" class="px-3 py-2 rounded-xl border border-slate-200 text-xs outline-none focus:border-brand-teal" />
-          <input id="new-prod-price" type="number" required placeholder="বিক্রয়মূল্য (৳)" class="px-3 py-2 rounded-xl border border-slate-200 text-xs outline-none focus:border-brand-teal" />
-          <input id="new-prod-stock" type="number" required placeholder="স্টক পরিমাণ" class="px-3 py-2 rounded-xl border border-slate-200 text-xs outline-none focus:border-brand-teal" />
-          <button type="submit" class="col-span-2 sm:col-span-3 bg-brand-green hover:bg-brand-greenDark text-white font-bold py-2.5 rounded-xl text-xs transition">+ নতুন পণ্য যোগ করুন</button>
+        <form onsubmit="addNewProduct(event)" class="bg-white p-4 rounded-2xl shadow-sm border border-brand-teal/15 space-y-3">
+          <p class="text-xs sm:text-sm font-bold text-brand-tealDark">নতুন পণ্য যোগ করুন (ছবি ও বিস্তারিতসহ)</p>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+            <input id="new-prod-name" required placeholder="পণ্যের নাম" class="px-3 py-2 rounded-xl border border-slate-200 text-xs outline-none focus:border-brand-teal" />
+            <input id="new-prod-category" required placeholder="ক্যাটাগরি" class="px-3 py-2 rounded-xl border border-slate-200 text-xs outline-none focus:border-brand-teal" />
+            <input id="new-prod-unit" required placeholder="ইউনিট (যেমন: ১ কেজি)" class="px-3 py-2 rounded-xl border border-slate-200 text-xs outline-none focus:border-brand-teal" />
+            <input id="new-prod-cost" type="number" required placeholder="ক্রয়মূল্য (৳)" class="px-3 py-2 rounded-xl border border-slate-200 text-xs outline-none focus:border-brand-teal" />
+            <input id="new-prod-price" type="number" required placeholder="বিক্রয়মূল্য (৳)" class="px-3 py-2 rounded-xl border border-slate-200 text-xs outline-none focus:border-brand-teal" />
+            <input id="new-prod-stock" type="number" required placeholder="স্টক পরিমাণ" class="px-3 py-2 rounded-xl border border-slate-200 text-xs outline-none focus:border-brand-teal" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 items-center bg-slate-50 p-3 rounded-2xl border border-slate-100">
+            <div class="space-y-1">
+              <label class="block text-[11px] font-bold text-brand-tealDark">ফোন/গ্যালারি থেকে পণ্যের ছবি</label>
+              <input id="new-prod-file" type="file" accept="image/*" onchange="handleProductImageFile(this)" class="w-full text-xs text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-brand-tealLight file:text-brand-teal" />
+            </div>
+            <div class="space-y-1">
+              <label class="block text-[11px] font-bold text-brand-tealDark">অথবা ছবির লিংক (URL)</label>
+              <input id="new-prod-image-url" type="url" oninput="previewProductImageUrl(this.value)" placeholder="https://example.com/product.jpg" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs outline-none focus:border-brand-teal" />
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <img id="new-prod-preview" src="https://placehold.co/160x120/E6F3F3/006B6B?text=Product+Img" alt="Preview" class="w-20 h-16 rounded-xl object-cover border border-slate-200 bg-slate-100 shrink-0" />
+            <textarea id="new-prod-desc" rows="2" placeholder="পণ্যের বিস্তারিত বিবরণ (Product Details - গুণগত মান, ওজন, ব্যবহারের নিয়ম ইত্যাদি)..." class="flex-1 px-3 py-2 rounded-xl border border-slate-200 text-xs outline-none focus:border-brand-teal"></textarea>
+          </div>
+
+          <button type="submit" class="w-full bg-brand-green hover:bg-brand-greenDark text-white font-bold py-2.5 rounded-xl text-xs transition">+ নতুন পণ্য যোগ করুন</button>
         </form>
         <div id="admin-products-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
       </div>
 
       <div id="admin-tab-banners" class="hidden space-y-4">
         <form onsubmit="addNewBanner(event)" class="bg-white p-4 rounded-2xl shadow-sm border border-brand-teal/15 space-y-2.5">
-          <p class="text-xs sm:text-sm font-bold text-brand-tealDark">নতুন Ads ব্যানার যোগ করুন</p>
+          <p class="text-xs sm:text-sm font-bold text-brand-tealDark">নতুন Ads ব্যানার ও ছবি যোগ করুন</p>
           <input id="new-banner-badge" required placeholder="ব্যাজ (যেমন: SPECIAL OFFER)" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs outline-none focus:border-brand-teal" />
           <input id="new-banner-title" required placeholder="ব্যানারের মূল শিরোনাম" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs outline-none focus:border-brand-teal" />
           <input id="new-banner-subtitle" required placeholder="বিস্তারিত বিবরণ বা অফার বার্তা" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs outline-none focus:border-brand-teal" />
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 items-center bg-slate-50 p-3 rounded-2xl border border-slate-100">
+            <div class="space-y-1">
+              <label class="block text-[11px] font-bold text-brand-tealDark">ফোন/গ্যালারি থেকে ব্যানারের ছবি</label>
+              <input id="new-banner-file" type="file" accept="image/*" onchange="handleBannerImageFile(this)" class="w-full text-xs text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-brand-tealLight file:text-brand-teal" />
+            </div>
+            <div class="space-y-1">
+              <label class="block text-[11px] font-bold text-brand-tealDark">অথবা ব্যানার ছবির লিংক (URL)</label>
+              <input id="new-banner-image-url" type="url" oninput="previewBannerImageUrl(this.value)" placeholder="https://example.com/banner.jpg" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs outline-none focus:border-brand-teal" />
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <img id="new-banner-preview" src="" alt="Banner Preview" class="hidden w-28 h-16 rounded-xl object-cover border border-slate-200 bg-slate-100 shrink-0" />
+            <span id="new-banner-img-status" class="text-[11px] text-slate-500">ছবি না দিলে ডিফল্ট ব্র্যান্ড ব্যানার দেখাবে</span>
+          </div>
+
           <button type="submit" class="w-full bg-brand-green hover:bg-brand-greenDark text-white font-bold py-2.5 rounded-xl text-xs transition">+ নতুন ব্যানার যুক্ত করুন</button>
         </form>
         <div id="admin-banners-list" class="space-y-3"></div>
@@ -426,17 +468,20 @@
       {
         badge: 'SPECIAL OFFER',
         title: 'বিজয়ের আনন্দে পরিবারের প্রতিদিনের কেনাকাটা হোক আরও সাশ্রয়ী!',
-        subtitle: 'Family Mart-এ যেকোনো পণ্যে উপভোগ করুন বিশেষ ছাড় ও দ্রুত হোম ডেলিভারি'
+        subtitle: 'Family Mart-এ যেকোনো পণ্যে উপভোগ করুন বিশেষ ছাড় ও দ্রুত হোম ডেলিভারি',
+        image: ''
       },
       {
         badge: 'FRESH DAILY',
         title: 'সকালের তাজা সবজি, ফল ও নিত্যপ্রয়োজনীয় বাজার এখন হাতের মুঠোয়',
-        subtitle: 'আগ্রাবাদ, চট্টগ্রাম ও আশেপাশের এলাকায় নির্ধারিত সময়ে ডেলিভারি সুবিধা'
+        subtitle: 'আগ্রাবাদ, চট্টগ্রাম ও আশেপাশের এলাকায় নির্ধারিত সময়ে ডেলিভারি সুবিধা',
+        image: ''
       },
       {
         badge: 'FAMILY MART OFFER',
         title: 'International GPay ও বিকাশ পেমেন্ট সুবিধা',
-        subtitle: 'দেশ ও বিদেশ থেকে যেকোনো সময় অর্ডার করুন আপনার প্রিয়জনের জন্য'
+        subtitle: 'দেশ ও বিদেশ থেকে যেকোনো সময় অর্ডার করুন আপনার প্রিয়জনের জন্য',
+        image: ''
       }
     ];
 
@@ -533,6 +578,75 @@
     if (!Array.isArray(appData.moderators)) appData.moderators = [];
 
     let activeHeroIndex = Math.min(2, appData.banners.length - 1);
+    let uploadedProductImageData = '';
+    let uploadedBannerImageData = '';
+
+    function readImageFileAsDataUrl(file, maxWidth, callback) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        const img = new Image();
+        img.onload = function () {
+          const canvas = document.createElement('canvas');
+          let w = img.width;
+          let h = img.height;
+          if (w > maxWidth) {
+            h = Math.round((h * maxWidth) / w);
+            w = maxWidth;
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          callback(canvas.toDataURL('image/jpeg', 0.82));
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleProductImageFile(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      readImageFileAsDataUrl(file, 700, dataUrl => {
+        uploadedProductImageData = dataUrl;
+        document.getElementById('new-prod-image-url').value = '';
+        document.getElementById('new-prod-preview').src = dataUrl;
+      });
+    }
+
+    function previewProductImageUrl(url) {
+      if (url.trim()) {
+        uploadedProductImageData = '';
+        document.getElementById('new-prod-preview').src = url.trim();
+      }
+    }
+
+    function handleBannerImageFile(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      readImageFileAsDataUrl(file, 960, dataUrl => {
+        uploadedBannerImageData = dataUrl;
+        document.getElementById('new-banner-image-url').value = '';
+        const prev = document.getElementById('new-banner-preview');
+        prev.src = dataUrl;
+        prev.classList.remove('hidden');
+        document.getElementById('new-banner-img-status').textContent = 'গ্যালারির ছবি যুক্ত হয়েছে';
+      });
+    }
+
+    function previewBannerImageUrl(url) {
+      const prev = document.getElementById('new-banner-preview');
+      if (url.trim()) {
+        uploadedBannerImageData = '';
+        prev.src = url.trim();
+        prev.classList.remove('hidden');
+        document.getElementById('new-banner-img-status').textContent = 'ছবির লিংক যুক্ত হয়েছে';
+      } else if (!uploadedBannerImageData) {
+        prev.classList.add('hidden');
+        document.getElementById('new-banner-img-status').textContent = 'ছবি না দিলে ডিফল্ট ব্র্যান্ড ব্যানার দেখাবে';
+      }
+    }
 
     function renderHeroDots() {
       const dotsWrap = document.getElementById('hero-dots');
@@ -548,6 +662,17 @@
       document.getElementById('hero-badge').textContent = slide.badge;
       document.getElementById('hero-title').textContent = slide.title;
       document.getElementById('hero-subtitle').textContent = slide.subtitle;
+      const bgImg = document.getElementById('hero-banner-bg-img');
+      const overlay = document.getElementById('hero-banner-overlay');
+      if (slide.image) {
+        bgImg.src = slide.image;
+        bgImg.classList.remove('hidden');
+        overlay.classList.remove('hidden');
+      } else {
+        bgImg.src = '';
+        bgImg.classList.add('hidden');
+        overlay.classList.add('hidden');
+      }
       renderHeroDots();
     }
 
@@ -568,7 +693,11 @@
     let footerTapTimer = null;
 
     function saveData() {
-      localStorage.setItem('familymart_data_v1', JSON.stringify(appData));
+      try {
+        localStorage.setItem('familymart_data_v1', JSON.stringify(appData));
+      } catch (err) {
+        showToast('ছবির সাইজ বড় হওয়ায় সংরক্ষণ করা যায়নি, ছোট ছবি দিন।', 'error');
+      }
     }
 
     function showToast(msg, type = 'success') {
@@ -673,7 +802,7 @@
       document.getElementById('detail-unit').textContent = p.unit;
       document.getElementById('detail-name').textContent = p.name;
       document.getElementById('detail-price').textContent = `৳${p.price}`;
-      document.getElementById('detail-desc').textContent = p.desc || '';
+      document.getElementById('detail-desc').textContent = p.desc || 'Family Mart Supermarket-এর মানসম্মত পণ্য।';
       updateDetailSubtotal();
       document.getElementById('product-detail-modal').classList.remove('hidden');
     }
@@ -923,13 +1052,21 @@
 
     function addNewBanner(e) {
       e.preventDefault();
+      const urlVal = document.getElementById('new-banner-image-url').value.trim();
+      const bannerImg = uploadedBannerImageData || urlVal || '';
       appData.banners.push({
         badge: document.getElementById('new-banner-badge').value.trim(),
         title: document.getElementById('new-banner-title').value.trim(),
-        subtitle: document.getElementById('new-banner-subtitle').value.trim()
+        subtitle: document.getElementById('new-banner-subtitle').value.trim(),
+        image: bannerImg
       });
       saveData();
+      uploadedBannerImageData = '';
       e.target.reset();
+      const prev = document.getElementById('new-banner-preview');
+      prev.src = '';
+      prev.classList.add('hidden');
+      document.getElementById('new-banner-img-status').textContent = 'ছবি না দিলে ডিফল্ট ব্র্যান্ড ব্যানার দেখাবে';
       setHeroSlide(appData.banners.length - 1);
       renderAdminBanners();
       showToast('নতুন Ads ব্যানার যুক্ত হয়েছে!');
@@ -949,7 +1086,7 @@
 
     function renderAdminBanners() {
       document.getElementById('admin-banners-list').innerHTML = appData.banners.map((s, i) => `
-        <div class="bg-white p-4 rounded-2xl shadow-sm border border-brand-teal/15 space-y-1.5">
+        <div class="bg-white p-4 rounded-2xl shadow-sm border border-brand-teal/15 space-y-2">
           <div class="flex items-center justify-between gap-2">
             <span class="text-[11px] font-extrabold text-brand-teal bg-brand-tealLight px-2.5 py-0.5 rounded-full">${s.badge}</span>
             <div class="flex items-center gap-3">
@@ -957,8 +1094,13 @@
               <button type="button" onclick="deleteBanner(${i})" class="text-xs font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 px-2.5 py-1 rounded-lg transition">মুছুন</button>
             </div>
           </div>
-          <p class="font-extrabold text-sm text-slate-900 pt-1">${s.title}</p>
-          <p class="text-xs text-slate-500">${s.subtitle}</p>
+          <div class="flex items-center gap-3 pt-1">
+            ${s.image ? `<img src="${s.image}" alt="${s.title}" class="w-20 h-14 rounded-xl object-cover border border-slate-200 shrink-0" />` : ''}
+            <div>
+              <p class="font-extrabold text-sm text-slate-900">${s.title}</p>
+              <p class="text-xs text-slate-500">${s.subtitle}</p>
+            </div>
+          </div>
         </div>
       `).join('');
     }
@@ -1077,33 +1219,46 @@
 
     function addNewProduct(e) {
       e.preventDefault();
+      const nameVal = document.getElementById('new-prod-name').value.trim();
+      const urlVal = document.getElementById('new-prod-image-url').value.trim();
+      const finalImg = uploadedProductImageData || urlVal || `https://placehold.co/600x450/E6F3F3/006B6B?text=${encodeURIComponent(nameVal)}`;
+      const detailsVal = document.getElementById('new-prod-desc').value.trim() || 'Family Mart Supermarket-এর মানসম্মত ও তাজা পণ্য।';
+
       appData.products.unshift({
         id: 'p' + Date.now(),
         sku: 'FM-' + Math.floor(200 + Math.random() * 700),
-        name: document.getElementById('new-prod-name').value.trim(),
+        name: nameVal,
         category: document.getElementById('new-prod-category').value.trim(),
         unit: document.getElementById('new-prod-unit').value.trim(),
         cost: Number(document.getElementById('new-prod-cost').value),
         price: Number(document.getElementById('new-prod-price').value),
         stock: Number(document.getElementById('new-prod-stock').value),
-        desc: 'Family Mart Supermarket পণ্য।'
+        image: finalImg,
+        desc: detailsVal
       });
       saveData();
+      uploadedProductImageData = '';
       e.target.reset();
+      document.getElementById('new-prod-preview').src = 'https://placehold.co/160x120/E6F3F3/006B6B?text=Product+Img';
       renderAdminProducts();
       renderCategories();
       renderProducts();
-      showToast('নতুন পণ্য যুক্ত হয়েছে!');
+      showToast('ছবি ও বিস্তারিতসহ নতুন পণ্য যুক্ত হয়েছে!');
     }
 
     function renderAdminProducts() {
+      const fallbackImg = 'https://placehold.co/120x100/E6F3F3/006B6B?text=FM';
       document.getElementById('admin-products-list').innerHTML = appData.products.map(p => `
-        <div class="bg-white p-3.5 rounded-2xl shadow-sm border flex items-center justify-between text-xs">
-          <div>
-            <p class="font-bold text-sm text-slate-800">${p.name}</p>
-            <p class="text-slate-500">${p.category} • ${p.unit} • স্টক: ${p.stock} • বিক্রয়: ৳${p.price}</p>
+        <div class="bg-white p-3.5 rounded-2xl shadow-sm border flex items-center justify-between gap-3 text-xs">
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="${p.image || fallbackImg}" onerror="this.src='${fallbackImg}'" alt="${p.name}" class="w-14 h-14 rounded-xl object-cover border border-slate-100 shrink-0" />
+            <div class="min-w-0">
+              <p class="font-bold text-sm text-slate-800 truncate">${p.name}</p>
+              <p class="text-slate-500">${p.category} • ${p.unit} • স্টক: ${p.stock} • বিক্রয়: ৳${p.price}</p>
+              <p class="text-[11px] text-slate-400 truncate mt-0.5">${p.desc || ''}</p>
+            </div>
           </div>
-          <button onclick="deleteProduct('${p.id}')" class="font-bold text-rose-600 bg-rose-50 px-2.5 py-1.5 rounded-lg">মুছুন</button>
+          <button onclick="deleteProduct('${p.id}')" class="font-bold text-rose-600 bg-rose-50 px-2.5 py-1.5 rounded-lg shrink-0">মুছুন</button>
         </div>
       `).join('');
     }
