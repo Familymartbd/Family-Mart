@@ -1265,7 +1265,8 @@
     }
 
     function refreshAllAdminViews() {
-      renderAdminDashboard();
+      renderAdminDashboard();function renderAdminDashboard() {
+      const validOrders = appData.orders.filter(o => o.status !== 'Cancelled');
       renderAdminProducts();
       renderAdminOrders();
       renderAdminBanners();
