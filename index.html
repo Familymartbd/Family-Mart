@@ -1,4 +1,4 @@
-
+<!DOCTYPE html>
 <html lang="bn">
 <head>
   <meta charset="UTF-8" />
@@ -194,12 +194,65 @@
       </section>
 
       <!-- Storefront Footer -->
-      <footer class="pt-6 pb-4 text-center border-t border-slate-200/70 text-xs text-slate-400 space-y-1">
-        <p class="font-semibold text-slate-600">Family Mart Supermarket</p>
-        <p>প্রতিদিন সকাল ৮টা - রাত ১১টা • হোম ডেলিভারি সার্ভিস</p>
-        <p onclick="handleSecretFooterTap()" class="pt-1 text-[11px] cursor-default select-none">© 2026 Family Mart Supermarket. All Rights Reserved.</p>
+      <footer class="mt-8 bg-brand-teal text-white px-4 py-6 rounded-t-3xl text-center space-y-2.5 shadow-inner">
+        <h3 class="text-base sm:text-lg font-extrabold tracking-wide">Family Mart - যোগাযোগ</h3>
+        <p class="text-xs sm:text-sm text-teal-50">
+          📞 <strong>হেল্পলাইন:</strong>
+          <a href="tel:01821240804" class="text-green-300 hover:underline font-bold">01821240804</a>
+        </p>
+        <p class="text-xs sm:text-sm text-teal-50">
+          ✉️ <strong>ইমেইল:</strong>
+          <a href="mailto:Enquiry.familymartbd@gmail.com" class="text-green-300 hover:underline">Enquiry.familymartbd@gmail.com</a>
+        </p>
+        <p class="text-xs sm:text-sm text-teal-50">
+          📍 <strong>ঠিকানা:</strong> আগ্রাবাদ, চট্টগ্রাম, বাংলাদেশ
+        </p>
+        <div class="pt-1">
+          <a href="https://wa.me/8801821240804?text=Hello%20Family%20Mart,%20I%20need%20help" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold shadow-md transition active:scale-95">
+            <span>💬 WhatsApp-এ মেসেজ করুন</span>
+          </a>
+        </div>
+        <p class="text-[11px] text-teal-200 pt-2">প্রতিদিন সকাল ৮টা - রাত ১১টা • হোম ডেলিভারি সার্ভিস</p>
+        <p onclick="handleSecretFooterTap()" class="text-[11px] text-teal-200/80 cursor-default select-none">© 2026 Family Mart Supermarket. All Rights Reserved.</p>
       </footer>
     </main>
+
+    <!-- Floating Live Chat Support Widget -->
+    <div id="live-chat-widget" class="fixed bottom-20 right-4 z-40 flex flex-col items-end gap-2">
+      <!-- Chat Popup Box -->
+      <div id="live-chat-box" class="hidden w-72 sm:w-80 bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden animate-fade-up">
+        <div class="bg-brand-teal text-white px-4 py-3 flex items-center justify-between">
+          <div>
+            <p class="font-bold text-sm leading-tight">Family Mart সাপোর্ট</p>
+            <p class="text-[11px] text-green-300 flex items-center gap-1 mt-0.5">
+              <span class="w-2 h-2 rounded-full bg-green-400 inline-block"></span>
+              অনলাইন (সকাল ৮টা - রাত ১১টা)
+            </p>
+          </div>
+          <button onclick="toggleLiveChat()" class="p-1 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-bold">✕</button>
+        </div>
+        <div class="p-3.5 bg-slate-50 space-y-2.5 text-xs">
+          <div class="bg-white p-2.5 rounded-xl rounded-tl-none border border-slate-100 shadow-xs text-slate-700 leading-relaxed">
+            আসসালামু আলাইকুম! <strong>Family Mart Supermarket</strong>-এ স্বাগতম। অর্ডার, ডেলিভারি বা পেমেন্ট নিয়ে কোনো প্রশ্ন থাকলে নিচে লিখুন অথবা সরাসরি কল করুন।
+          </div>
+          <textarea id="live-chat-input" rows="2" placeholder="আপনার মেসেজ লিখুন..." class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs outline-none focus:border-brand-teal"></textarea>
+          <div class="grid grid-cols-2 gap-2">
+            <a href="tel:01821240804" class="py-2 px-2 rounded-xl bg-brand-tealLight text-brand-teal font-bold text-center hover:bg-brand-teal hover:text-white transition">
+              📞 কল করুন
+            </a>
+            <button onclick="sendLiveChatToWhatsApp()" class="py-2 px-2 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold transition">
+              💬 WhatsApp-এ পাঠান
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floating Chat Button -->
+      <button onclick="toggleLiveChat()" class="flex items-center gap-2 px-4 py-3 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-xs shadow-lg shadow-emerald-600/30 active:scale-95 transition" title="Live Chat Support">
+        <span class="text-base leading-none">💬</span>
+        <span class="hidden sm:inline">লাইভ চ্যাট</span>
+      </button>
+    </div>
 
     <!-- Bottom Mobile Navigation Bar -->
     <nav class="fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-slate-200/90 max-w-5xl mx-auto px-4 py-2 flex items-center justify-around shadow-[0_-4px_15px_rgba(0,0,0,0.04)]">
@@ -888,7 +941,7 @@
 
   <!-- ==================== COMPLETE APPLICATION SCRIPT ==================== -->
   <script>
-    const SUPER_ADMIN_PHONE = '01821240804';
+    const SUPER_ADMIN_PHONE = '2018699140';
     const STORAGE_KEY = 'family_mart_supermarket_v2';
 
     const DEFAULT_DATA = {
@@ -1501,6 +1554,21 @@
       document.execCommand('copy');
       document.body.removeChild(temp);
       showToast('পণ্যের তথ্য কপি হয়েছে!');
+    }
+
+    // ==================== FLOATING LIVE CHAT SUPPORT ====================
+    function toggleLiveChat() {
+      const box = document.getElementById('live-chat-box');
+      if (box) box.classList.toggle('hidden');
+    }
+
+    function sendLiveChatToWhatsApp() {
+      const input = document.getElementById('live-chat-input');
+      const message = (input && input.value.trim()) ? input.value.trim() : 'Hello Family Mart, I need help with an order.';
+      const url = `https://wa.me/8801821240804?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank', 'noopener');
+      if (input) input.value = '';
+      toggleLiveChat();
     }
 
     // ==================== CART & CHECKOUT ====================
@@ -2452,32 +2520,5 @@
       initFamilyMartApp();
     }
   </script>
-  <!-- Family Mart Contact, Helpline & WhatsApp Footer -->
-<footer style="background-color: #006B6B; color: #ffffff; padding: 25px 15px; text-align: center; font-family: sans-serif; margin-top: 30px; border-radius: 16px 16px 0 0;">
-  <h3 style="margin: 0 0 12px 0; color: #ffffff; font-size: 18px;">Family Mart - যোগাযোগ</h3>
-  
-  <p style="margin: 6px 0; font-size: 14px;">
-    📞 <strong>হেল্পলাইন:</strong> 
-    <a href="tel:01821240804" style="color: #90EE90; text-decoration: none; font-weight: bold;">01821240804</a>
-  </p>
-  
-  <p style="margin: 6px 0; font-size: 14px;">
-    ✉️ <strong>ইমেইল:</strong> 
-    <a href="mailto:Enquiry.familymartbd@gmail.com" style="color: #90EE90; text-decoration: none;">Enquiry.familymartbd@gmail.com</a>
-  </p>
-  
-  <p style="margin: 6px 0 15px 0; font-size: 14px;">
-    📍 <strong>ঠিকানা:</strong>শেখ মুজিব রোড, আগ্রাবাদ চট্টগ্রাম,বাংলাদেশ
-  </p>
-
-  <!-- WhatsApp সরাসরি মেসেজ বাটন -->
-  <a href="https://wa.me/8801821240804?text=Hello%20Family%20Mart,%20I%20need%20help" target="_blank" style="display: inline-block; background-color: #25D366; color: #ffffff; padding: 10px 22px; border-radius: 25px; text-decoration: none; font-weight: bold; font-size: 14px; box-shadow: 0 2px 6px rgba(0,0,0,0.2);">
-    💬 WhatsApp-এ মেসেজ করুন
-  </a>
-
-  <p style="margin: 15px 0 0 0; font-size: 12px; color: #d0f0e0;">
-    © 2026 Family Mart Supermarket. All rights reserved.
-  </p>
-</footer>
 </body>
 </html>
