@@ -266,6 +266,21 @@
     </div>
   </div>
 
+  <!-- Invoice & Parcel Sticker Modal -->
+  <div id="invoice-modal" class="hidden fixed inset-0 z-[80] bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh] animate-fadeIn">
+      <div class="px-5 py-3.5 bg-brand-teal text-white flex items-center justify-between">
+        <h3 class="font-bold text-sm sm:text-base">🧾 Invoice / Parcel Sticker</h3>
+        <button type="button" onclick="closeInvoiceModal()" class="text-white/80 hover:text-white text-2xl leading-none">×</button>
+      </div>
+      <div id="invoice-preview-content" class="p-4 overflow-y-auto flex-1 bg-slate-50"></div>
+      <div class="p-3.5 bg-white border-t border-slate-100 grid grid-cols-2 gap-2.5">
+        <button type="button" onclick="closeInvoiceModal()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 rounded-xl text-xs transition">বন্ধ করুন</button>
+        <button type="button" onclick="printOrderInvoice()" class="bg-brand-green hover:bg-brand-greenDark text-white font-bold py-2.5 rounded-xl text-xs shadow-sm transition">🖨️ PDF / প্রিন্ট করুন</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Bottom Navigation Bar -->
   <nav class="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-100 shadow-lg">
     <div class="max-w-5xl mx-auto px-2 py-1.5 grid grid-cols-4 text-center">
@@ -1342,18 +1357,168 @@
 
     function renderAdminOrders() {
       document.getElementById('admin-orders-list').innerHTML = appData.orders.map(o => `
-        <div class="bg-white p-4 rounded-2xl shadow-sm border space-y-1.5 text-xs">
-          <div class="flex items-center justify-between gap-2 font-bold">
+        <div class="bg-white p-4 rounded-2xl shadow-sm border space-y-2 text-xs">
+          <div class="flex items-center justify-between gap-2 font-bold flex-wrap">
             <span class="text-brand-teal">${o.id}</span>
-            <div class="flex items-center gap-2">
-              <span class="text-brand-greenDark">${o.status}</span>
+            <div class="flex items-center gap-1.5">
+              <span class="text-brand-greenDark mr-1">${o.status}</span>
+              <button type="button" onclick="openInvoiceModal('${o.id}')" class="font-bold text-brand-teal bg-brand-tealLight hover:bg-brand-teal hover:text-white px-2.5 py-1 rounded-lg transition">🧾 Invoice / PDF</button>
               <button type="button" onclick="deleteOrder('${o.id}')" class="font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 px-2.5 py-1 rounded-lg transition">মুছুন</button>
             </div>
           </div>
-          <p>${o.customer} (${o.phone}) • ${o.address}</p>
-          <p>পেমেন্ট: ${o.payment} • মোট: <strong>৳${o.total}</strong></p>
+          <p class="font-semibold text-slate-800">${o.customer} (${o.phone})</p>
+          <p class="text-slate-600">📍 ${o.address}</p>
+          <p>পেমেন্ট: <strong>${o.payment}</strong> ${o.trxId && o.trxId !== '-' ? `(${o.trxId})` : ''} • মোট: <strong class="text-brand-teal">৳${o.total}</strong></p>
         </div>
       `).join('') || '<p class="text-center py-8 text-slate-400 text-sm">কোনো অর্ডার নেই।</p>';
+    }
+
+    let currentInvoiceOrder = null;
+
+    function openInvoiceModal(orderId) {
+      const o = appData.orders.find(item => item.id === orderId);
+      if (!o) return;
+      currentInvoiceOrder = o;
+
+      const itemsRows = (o.items || []).map(item => `
+        <tr class="border-b border-dashed border-slate-200">
+          <td class="py-1.5 text-left font-medium text-slate-800">${item.name}</td>
+          <td class="py-1.5 text-center text-slate-600">${item.qty}</td>
+          <td class="py-1.5 text-right font-semibold text-slate-800">৳${item.price * item.qty}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('invoice-preview-content').innerHTML = `
+        <div class="bg-white border-2 border-dashed border-brand-teal/60 rounded-2xl p-4 space-y-3 text-xs text-slate-800 shadow-2xs">
+          <div class="text-center border-b border-slate-200 pb-2.5">
+            <h4 class="text-base font-extrabold text-brand-teal tracking-wide">Family Mart <span class="text-brand-green">Supermarket</span></h4>
+            <p class="text-[10px] text-slate-500">আগ্রাবাদ, চট্টগ্রাম, বাংলাদেশ • হেল্পলাইন: 01821240804</p>
+          </div>
+
+          <div class="flex items-center justify-between bg-brand-tealLight/70 px-3 py-2 rounded-xl">
+            <span class="font-extrabold text-brand-teal">অর্ডার: ${o.id}</span>
+            <span class="text-[10px] font-semibold text-slate-600">${o.createdAt || ''}</span>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-1">
+            <p class="text-[10px] font-extrabold uppercase tracking-wider text-brand-teal">📦 প্রাপকের ঠিকানা (Customer Details)</p>
+            <p class="text-sm font-extrabold text-slate-900">${o.customer}</p>
+            <p class="font-bold text-slate-700">📞 ${o.phone}</p>
+            <p class="text-slate-600 leading-snug">📍 ${o.address}</p>
+          </div>
+
+          <table class="w-full text-[11px]">
+            <thead>
+              <tr class="border-b border-slate-300 text-slate-500">
+                <th class="py-1 text-left">পণ্যের নাম</th>
+                <th class="py-1 text-center">পরিমাণ</th>
+                <th class="py-1 text-right">মূল্য</th>
+              </tr>
+            </thead>
+            <tbody>${itemsRows}</tbody>
+          </table>
+
+          <div class="border-t border-slate-300 pt-2 flex items-center justify-between text-sm font-extrabold">
+            <span>সর্বমোট বিল (${o.payment}):</span>
+            <span class="text-brand-teal">৳${o.total}</span>
+          </div>
+          ${o.trxId && o.trxId !== '-' ? `<p class="text-[10px] text-slate-500 text-right">TrxID: ${o.trxId}</p>` : ''}
+
+          <div class="pt-2 border-t border-dashed border-slate-200 text-center">
+            <p class="text-[10px] font-bold text-brand-greenDark">ধন্যবাদ! আবার আসবেন — Family Mart Supermarket</p>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('invoice-modal').classList.remove('hidden');
+    }
+
+    function closeInvoiceModal() {
+      document.getElementById('invoice-modal').classList.add('hidden');
+    }
+
+    function printOrderInvoice() {
+      if (!currentInvoiceOrder) return;
+      const o = currentInvoiceOrder;
+      const itemsHtml = (o.items || []).map(item => `
+        <tr>
+          <td style="padding:5px 0;border-bottom:1px dashed #cbd5e1;">${item.name}</td>
+          <td style="padding:5px 0;border-bottom:1px dashed #cbd5e1;text-align:center;">${item.qty}</td>
+          <td style="padding:5px 0;border-bottom:1px dashed #cbd5e1;text-align:right;font-weight:700;">৳${item.price * item.qty}</td>
+        </tr>
+      `).join('');
+
+      const printWin = window.open('', '_blank', 'width=420,height=650');
+      if (!printWin) {
+        showToast('পপ-আপ ব্লক করা আছে, অনুগ্রহ করে Allow করুন।', 'error');
+        return;
+      }
+
+      printWin.document.write(`
+        <!DOCTYPE html>
+        <html lang="bn">
+        <head>
+          <meta charset="UTF-8" />
+          <title>Invoice-${o.id}</title>
+          <style>
+            @page { size: 100mm 150mm; margin: 6mm; }
+            body { font-family: 'Segoe UI', Arial, sans-serif; color: #0f172a; margin: 0; padding: 8px; }
+            .sticker { border: 2px dashed #006B6B; border-radius: 12px; padding: 12px; }
+            .brand { text-align: center; border-bottom: 1px solid #cbd5e1; padding-bottom: 8px; margin-bottom: 10px; }
+            .brand h2 { margin: 0; color: #006B6B; font-size: 18px; }
+            .brand h2 span { color: #42B03E; }
+            .brand p { margin: 3px 0 0; font-size: 10px; color: #475569; }
+            .meta { display: flex; justify-content: space-between; background: #E6F3F3; padding: 6px 10px; border-radius: 8px; font-size: 11px; font-weight: 700; color: #006B6B; margin-bottom: 10px; }
+            .box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 10px; margin-bottom: 10px; font-size: 12px; }
+            .box-title { font-size: 10px; font-weight: 800; color: #006B6B; text-transform: uppercase; margin-bottom: 4px; }
+            table { width: 100%; border-collapse: collapse; font-size: 11px; margin-bottom: 10px; }
+            th { border-bottom: 1.5px solid #334155; padding: 4px 0; text-align: left; font-size: 10px; color: #475569; }
+            .total { display: flex; justify-content: space-between; border-top: 1.5px solid #334155; padding-top: 8px; font-size: 14px; font-weight: 800; color: #006B6B; }
+            .footer { text-align: center; margin-top: 10px; padding-top: 6px; border-top: 1px dashed #cbd5e1; font-size: 10px; font-weight: 700; color: #359132; }
+          </style>
+        </head>
+        <body>
+          <div class="sticker">
+            <div class="brand">
+              <h2>Family Mart <span>Supermarket</span></h2>
+              <p>আগ্রাবাদ, চট্টগ্রাম, বাংলাদেশ • হেল্পলাইন: 01821240804</p>
+            </div>
+            <div class="meta">
+              <span>অর্ডার: ${o.id}</span>
+              <span>${o.createdAt || ''}</span>
+            </div>
+            <div class="box">
+              <div class="box-title">প্রাপকের ঠিকানা (Customer Details)</div>
+              <div style="font-size:14px;font-weight:800;">${o.customer}</div>
+              <div style="font-weight:700;margin-top:2px;">📞 ${o.phone}</div>
+              <div style="margin-top:2px;color:#334155;">📍 ${o.address}</div>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>পণ্যের নাম</th>
+                  <th style="text-align:center;">পরিমাণ</th>
+                  <th style="text-align:right;">মূল্য</th>
+                </tr>
+              </thead>
+              <tbody>${itemsHtml}</tbody>
+            </table>
+            <div class="total">
+              <span>সর্বমোট বিল (${o.payment}):</span>
+              <span>৳${o.total}</span>
+            </div>
+            ${o.trxId && o.trxId !== '-' ? `<div style="text-align:right;font-size:10px;color:#475569;margin-top:3px;">TrxID: ${o.trxId}</div>` : ''}
+            <div class="footer">ধন্যবাদ! আবার আসবেন — Family Mart Supermarket</div>
+          </div>
+          <script>
+            window.onload = function() {
+              window.print();
+            };
+          <\/script>
+        </body>
+        </html>
+      `);
+      printWin.document.close();
     }
 
     function deleteOrder(id) {
