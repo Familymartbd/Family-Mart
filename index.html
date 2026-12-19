@@ -43,6 +43,7 @@
     @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
     .animate-fadeIn { animation: fadeIn 0.22s ease-out; }
     .brand-gradient { background: linear-gradient(135deg, #006B6B 0%, #004F4F 65%, #2E8B2C 100%); }
+    .text-shadow-ad { text-shadow: 0 2px 10px rgba(0, 0, 0, 0.72); }
   </style>
 </head>
 <body class="text-slate-800 antialiased pb-24">
@@ -90,15 +91,15 @@
   <!-- Main Content -->
   <main class="max-w-5xl mx-auto px-4 py-4 space-y-5">
     <!-- Hero Offer Banner Slider -->
-    <section id="hero-banner-section" class="relative overflow-hidden brand-gradient text-white rounded-3xl p-6 shadow-md min-h-[168px] flex flex-col justify-between">
-      <img id="hero-banner-bg-img" src="" alt="" class="hidden absolute inset-0 w-full h-full object-cover opacity-35 pointer-events-none" />
-      <div id="hero-banner-overlay" class="hidden absolute inset-0 bg-gradient-to-r from-brand-tealDark/90 via-brand-teal/75 to-transparent pointer-events-none"></div>
-      <div id="hero-slide-content" class="relative z-10">
-        <span id="hero-badge" class="inline-block bg-white/15 text-white text-[11px] font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full mb-3">FAMILY MART OFFER</span>
-        <h1 id="hero-title" class="text-xl sm:text-2xl font-extrabold leading-snug">International GPay ও বিকাশ পেমেন্ট সুবিধা</h1>
-        <p id="hero-subtitle" class="text-xs sm:text-sm text-teal-50/90 mt-1.5 max-w-xl">দেশ ও বিদেশ থেকে যেকোনো সময় অর্ডার করুন আপনার প্রিয়জনের জন্য</p>
+    <section id="hero-banner-section" class="relative overflow-hidden brand-gradient text-white rounded-3xl min-h-[185px] sm:min-h-[225px] shadow-md flex flex-col justify-between">
+      <img id="hero-banner-bg-img" src="" alt="" class="hidden absolute inset-0 w-full h-full object-cover object-center pointer-events-none" />
+      <div id="hero-banner-overlay" class="hidden absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/75 via-black/35 to-transparent pointer-events-none"></div>
+      <div id="hero-slide-content" class="relative z-10 p-6 pb-2 flex-1 flex flex-col justify-center">
+        <span id="hero-badge" class="inline-block w-fit bg-black/55 backdrop-blur-xs text-white text-[11px] font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full mb-2.5">FAMILY MART OFFER</span>
+        <h1 id="hero-title" class="text-xl sm:text-2xl font-extrabold leading-snug text-shadow-ad">International GPay ও বিকাশ পেমেন্ট সুবিধা</h1>
+        <p id="hero-subtitle" class="text-xs sm:text-sm text-white/95 mt-1 max-w-xl text-shadow-ad">দেশ ও বিদেশ থেকে যেকোনো সময় অর্ডার করুন আপনার প্রিয়জনের জন্য</p>
       </div>
-      <div id="hero-dots" class="relative z-10 flex items-center justify-center gap-2 mt-5"></div>
+      <div id="hero-dots" class="relative z-10 flex items-center justify-center gap-2 pb-4 pt-2"></div>
     </section>
 
     <!-- Category Filter -->
@@ -463,9 +464,14 @@
       <div id="admin-tab-banners" class="hidden space-y-4">
         <form onsubmit="addNewBanner(event)" class="bg-white p-4 rounded-2xl shadow-sm border border-brand-teal/15 space-y-2.5">
           <p class="text-xs sm:text-sm font-bold text-brand-tealDark">নতুন Ads ব্যানার ও ছবি যোগ করুন</p>
-          <input id="new-banner-badge" required placeholder="ব্যাজ (যেমন: SPECIAL OFFER)" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs outline-none focus:border-brand-teal" />
-          <input id="new-banner-title" required placeholder="ব্যানারের মূল শিরোনাম" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs outline-none focus:border-brand-teal" />
-          <input id="new-banner-subtitle" required placeholder="বিস্তারিত বিবরণ বা অফার বার্তা" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs outline-none focus:border-brand-teal" />
+          <input id="new-banner-badge" placeholder="ব্যাজ (ঐচ্ছিক, যেমন: SPECIAL OFFER)" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs outline-none focus:border-brand-teal" />
+          <input id="new-banner-title" placeholder="ব্যানারের মূল শিরোনাম (ছবি দিলে ঐচ্ছিক)" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs outline-none focus:border-brand-teal" />
+          <input id="new-banner-subtitle" placeholder="বিস্তারিত বিবরণ বা অফার বার্তা (ঐচ্ছিক)" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs outline-none focus:border-brand-teal" />
+
+          <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer pt-1">
+            <input id="new-banner-image-only" type="checkbox" class="rounded accent-brand-teal" />
+            <span>শুধু ছবি দেখান (ছবির ওপর কোনো লেখা/ব্যাজ আসবে না)</span>
+          </label>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 items-center bg-slate-50 p-3 rounded-2xl border border-slate-100">
             <div class="space-y-1">
@@ -480,7 +486,7 @@
 
           <div class="flex items-center gap-3">
             <img id="new-banner-preview" src="" alt="Banner Preview" class="hidden w-28 h-16 rounded-xl object-cover border border-slate-200 bg-slate-100 shrink-0" />
-            <span id="new-banner-img-status" class="text-[11px] text-slate-500">ছবি না দিলে ডিফল্ট ব্র্যান্ড ব্যানার দেখাবে</span>
+            <span id="new-banner-img-status" class="text-[11px] text-slate-500">ছবি দিলে একদম পরিষ্কার রঙ ছাড়া দেখাবে</span>
           </div>
 
           <button type="submit" class="w-full bg-brand-green hover:bg-brand-greenDark text-white font-bold py-2.5 rounded-xl text-xs transition">+ নতুন ব্যানার যুক্ত করুন</button>
@@ -534,19 +540,22 @@
         badge: 'SPECIAL OFFER',
         title: 'বিজয়ের আনন্দে পরিবারের প্রতিদিনের কেনাকাটা হোক আরও সাশ্রয়ী!',
         subtitle: 'Family Mart-এ যেকোনো পণ্যে উপভোগ করুন বিশেষ ছাড় ও দ্রুত হোম ডেলিভারি',
-        image: ''
+        image: '',
+        imageOnly: false
       },
       {
         badge: 'FRESH DAILY',
         title: 'সকালের তাজা সবজি, ফল ও নিত্যপ্রয়োজনীয় বাজার এখন হাতের মুঠোয়',
         subtitle: 'আগ্রাবাদ, চট্টগ্রাম ও আশেপাশের এলাকায় নির্ধারিত সময়ে ডেলিভারি সুবিধা',
-        image: ''
+        image: '',
+        imageOnly: false
       },
       {
         badge: 'FAMILY MART OFFER',
         title: 'International GPay ও বিকাশ পেমেন্ট সুবিধা',
         subtitle: 'দেশ ও বিদেশ থেকে যেকোনো সময় অর্ডার করুন আপনার প্রিয়জনের জন্য',
-        image: ''
+        image: '',
+        imageOnly: false
       }
     ];
 
@@ -664,7 +673,7 @@
           canvas.height = h;
           const ctx = canvas.getContext('2d');
           ctx.drawImage(img, 0, 0, w, h);
-          callback(canvas.toDataURL('image/jpeg', 0.82));
+          callback(canvas.toDataURL('image/jpeg', 0.85));
         };
         img.src = ev.target.result;
       };
@@ -691,7 +700,7 @@
     function handleBannerImageFile(input) {
       const file = input.files && input.files[0];
       if (!file) return;
-      readImageFileAsDataUrl(file, 960, dataUrl => {
+      readImageFileAsDataUrl(file, 1080, dataUrl => {
         uploadedBannerImageData = dataUrl;
         document.getElementById('new-banner-image-url').value = '';
         const prev = document.getElementById('new-banner-preview');
@@ -710,14 +719,14 @@
         document.getElementById('new-banner-img-status').textContent = 'ছবির লিংক যুক্ত হয়েছে';
       } else if (!uploadedBannerImageData) {
         prev.classList.add('hidden');
-        document.getElementById('new-banner-img-status').textContent = 'ছবি না দিলে ডিফল্ট ব্র্যান্ড ব্যানার দেখাবে';
+        document.getElementById('new-banner-img-status').textContent = 'ছবি দিলে একদম পরিষ্কার রঙ ছাড়া দেখাবে';
       }
     }
 
     function renderHeroDots() {
       const dotsWrap = document.getElementById('hero-dots');
       dotsWrap.innerHTML = appData.banners.map((_, i) => `
-        <button type="button" onclick="setHeroSlide(${i})" class="hero-dot ${i === activeHeroIndex ? 'w-6 h-2 rounded-full bg-white' : 'w-2 h-2 rounded-full bg-white/40'} transition-all"></button>
+        <button type="button" onclick="setHeroSlide(${i})" class="hero-dot ${i === activeHeroIndex ? 'w-6 h-2 rounded-full bg-white shadow-sm' : 'w-2 h-2 rounded-full bg-white/60 shadow-sm'} transition-all"></button>
       `).join('');
     }
 
@@ -725,19 +734,51 @@
       if (!appData.banners.length) return;
       activeHeroIndex = ((index % appData.banners.length) + appData.banners.length) % appData.banners.length;
       const slide = appData.banners[activeHeroIndex];
-      document.getElementById('hero-badge').textContent = slide.badge;
-      document.getElementById('hero-title').textContent = slide.title;
-      document.getElementById('hero-subtitle').textContent = slide.subtitle;
+      const section = document.getElementById('hero-banner-section');
       const bgImg = document.getElementById('hero-banner-bg-img');
       const overlay = document.getElementById('hero-banner-overlay');
+      const content = document.getElementById('hero-slide-content');
+
+      const badgeEl = document.getElementById('hero-badge');
+      const titleEl = document.getElementById('hero-title');
+      const subtitleEl = document.getElementById('hero-subtitle');
+
       if (slide.image) {
+        section.classList.remove('brand-gradient');
+        section.classList.add('bg-white');
         bgImg.src = slide.image;
         bgImg.classList.remove('hidden');
-        overlay.classList.remove('hidden');
+
+        if (slide.imageOnly) {
+          overlay.classList.add('hidden');
+          content.classList.add('opacity-0', 'pointer-events-none');
+        } else {
+          const hasText = Boolean(slide.badge || slide.title || slide.subtitle);
+          overlay.classList.toggle('hidden', !hasText);
+          content.classList.remove('opacity-0', 'pointer-events-none');
+          content.classList.add('justify-end');
+          content.classList.remove('justify-center');
+          badgeEl.textContent = slide.badge || '';
+          badgeEl.classList.toggle('hidden', !slide.badge);
+          titleEl.textContent = slide.title || '';
+          titleEl.classList.toggle('hidden', !slide.title);
+          subtitleEl.textContent = slide.subtitle || '';
+          subtitleEl.classList.toggle('hidden', !slide.subtitle);
+        }
       } else {
+        section.classList.add('brand-gradient');
+        section.classList.remove('bg-white');
         bgImg.src = '';
         bgImg.classList.add('hidden');
         overlay.classList.add('hidden');
+        content.classList.remove('opacity-0', 'pointer-events-none', 'justify-end');
+        content.classList.add('justify-center');
+        badgeEl.textContent = slide.badge || 'FAMILY MART OFFER';
+        badgeEl.classList.remove('hidden');
+        titleEl.textContent = slide.title || '';
+        titleEl.classList.remove('hidden');
+        subtitleEl.textContent = slide.subtitle || '';
+        subtitleEl.classList.remove('hidden');
       }
       renderHeroDots();
     }
@@ -1120,11 +1161,22 @@
       e.preventDefault();
       const urlVal = document.getElementById('new-banner-image-url').value.trim();
       const bannerImg = uploadedBannerImageData || urlVal || '';
+      const imageOnly = document.getElementById('new-banner-image-only').checked;
+      const titleVal = document.getElementById('new-banner-title').value.trim();
+      const badgeVal = document.getElementById('new-banner-badge').value.trim();
+      const subtitleVal = document.getElementById('new-banner-subtitle').value.trim();
+
+      if (!bannerImg && !titleVal) {
+        showToast('ছবি অথবা শিরোনাম দিন।', 'error');
+        return;
+      }
+
       appData.banners.push({
-        badge: document.getElementById('new-banner-badge').value.trim(),
-        title: document.getElementById('new-banner-title').value.trim(),
-        subtitle: document.getElementById('new-banner-subtitle').value.trim(),
-        image: bannerImg
+        badge: badgeVal,
+        title: titleVal,
+        subtitle: subtitleVal,
+        image: bannerImg,
+        imageOnly
       });
       saveData();
       uploadedBannerImageData = '';
@@ -1132,10 +1184,20 @@
       const prev = document.getElementById('new-banner-preview');
       prev.src = '';
       prev.classList.add('hidden');
-      document.getElementById('new-banner-img-status').textContent = 'ছবি না দিলে ডিফল্ট ব্র্যান্ড ব্যানার দেখাবে';
+      document.getElementById('new-banner-img-status').textContent = 'ছবি দিলে একদম পরিষ্কার রঙ ছাড়া দেখাবে';
       setHeroSlide(appData.banners.length - 1);
       renderAdminBanners();
       showToast('নতুন Ads ব্যানার যুক্ত হয়েছে!');
+    }
+
+    function toggleBannerImageOnly(index) {
+      const slide = appData.banners[index];
+      if (!slide) return;
+      slide.imageOnly = !slide.imageOnly;
+      saveData();
+      setHeroSlide(index);
+      renderAdminBanners();
+      showToast(slide.imageOnly ? 'শুধু ছবি মোড চালু হয়েছে' : 'টেক্সট মোড চালু হয়েছে');
     }
 
     function deleteBanner(index) {
@@ -1153,18 +1215,19 @@
     function renderAdminBanners() {
       document.getElementById('admin-banners-list').innerHTML = appData.banners.map((s, i) => `
         <div class="bg-white p-4 rounded-2xl shadow-sm border border-brand-teal/15 space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-[11px] font-extrabold text-brand-teal bg-brand-tealLight px-2.5 py-0.5 rounded-full">${s.badge}</span>
-            <div class="flex items-center gap-3">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="text-[11px] font-extrabold text-brand-teal bg-brand-tealLight px-2.5 py-0.5 rounded-full">${s.imageOnly ? 'ONLY IMAGE' : (s.badge || 'BANNER')}</span>
+            <div class="flex items-center gap-2">
               <button type="button" onclick="setHeroSlide(${i}); showToast('ব্যানার স্লাইড সক্রিয় করা হয়েছে')" class="text-xs font-bold text-brand-greenDark">সক্রিয় করুন</button>
+              ${s.image ? `<button type="button" onclick="toggleBannerImageOnly(${i})" class="text-xs font-bold text-brand-teal bg-brand-tealLight px-2.5 py-1 rounded-lg">${s.imageOnly ? 'টেক্সট দেখান' : 'শুধু ছবি'}</button>` : ''}
               <button type="button" onclick="deleteBanner(${i})" class="text-xs font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 px-2.5 py-1 rounded-lg transition">মুছুন</button>
             </div>
           </div>
           <div class="flex items-center gap-3 pt-1">
-            ${s.image ? `<img src="${s.image}" alt="${s.title}" class="w-20 h-14 rounded-xl object-cover border border-slate-200 shrink-0" />` : ''}
+            ${s.image ? `<img src="${s.image}" alt="${s.title || 'Banner'}" class="w-24 h-14 rounded-xl object-cover border border-slate-200 shrink-0" />` : ''}
             <div>
-              <p class="font-extrabold text-sm text-slate-900">${s.title}</p>
-              <p class="text-xs text-slate-500">${s.subtitle}</p>
+              <p class="font-extrabold text-sm text-slate-900">${s.title || '(শুধু ছবি ব্যানার)'}</p>
+              <p class="text-xs text-slate-500">${s.subtitle || ''}</p>
             </div>
           </div>
         </div>
