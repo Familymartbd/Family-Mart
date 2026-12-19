@@ -20,7 +20,40 @@
                 <span class="text-[11px] font-bold bg-brand-greenLight text-brand-greenDark px-2.5 py-0.5 rounded-full">বিল গ্রহণকারী: <span id="pos-cashier-name">-</span></span>
               </div>
               <form onsubmit="handlePosScanSubmit(event)" class="flex gap-2">
-                <input id="pos-scan-input" type="text" oninput="renderPosProducts()" placeholder="QR / Barcode স্ক্যান করুন বা SKU / পণ্যের নাম লিখুন..." class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs outline-none focus:border-brand-teal" />
+                <input id="pos-scan-input" type="text" oninput="renderPosProducts()function renderPosProducts() {
+  const q = (document.getElementById('pos-scan-input')?.value || '').trim().toLowerCase();
+  const filtered = (appData.products || []).filter(p =>
+    !q ||
+    String(p.name || '').toLowerCase().includes(q) ||
+    (p.sku && String(p.sku).toLowerCase().includes(q)) ||
+    (p.category && String(p.category).toLowerCase().includes(q))
+  );
+  const fallbackImg = 'https://placehold.co/200x150/E6F3F3/006B6B?text=FM';
+  const grid = document.getElementById('pos-product-grid');
+  if (!grid) return;
+
+  grid.innerHTML = filtered.map(p => {
+    const safeId = escapeHtml(p.id);
+    const safeName = escapeHtml(p.name);
+    const safeSku = escapeHtml(p.sku || String(p.id || '').toUpperCase());
+    const safeImg = escapeHtml(p.image || fallbackImg);
+    const safePrice = Number(p.price) || 0;
+
+    return `
+      <button type="button" onclick="addToPosCart('${safeId}')" class="bg-white p-2.5 rounded-2xl border border-slate-100 shadow-2xs hover:border-brand-teal text-left transition flex flex-col justify-between">
+        <div>
+          <img src="${safeImg}" onerror="this.onerror=null;this.src='${fallbackImg}'" alt="${safeName}" class="w-full h-20 rounded-xl object-cover mb-1.5" />
+          <p class="text-[10px] font-bold text-slate-400">${safeSku}</p>
+          <p class="text-xs font-bold text-slate-800 line-clamp-2">${safeName}</p>
+        </div>
+        <div class="flex items-center justify-between mt-1.5">
+          <span class="font-extrabold text-brand-teal text-xs">৳${safePrice}</span>
+          <span class="text-[10px] font-bold text-brand-greenDark bg-brand-greenLight px-1.5 py-0.5 rounded-md">+ যোগ</span>
+        </div>
+      </button>
+    `;
+  }).join('') || '<p class="col-span-full text-center py-6 text-slate-400 text-xs">কোনো পণ্য পাওয়া যায়নি</p>';
+}" placeholder="QR / Barcode স্ক্যান করুন বা SKU / পণ্যের নাম লিখুন..." class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs outline-none focus:border-brand-teal" />
                 <button type="submit" class="bg-brand-teal hover:bg-brand-tealDark text-white font-bold text-xs px-4 rounded-xl shrink-0">+ যোগ করুন</button>
               </form>
             </div>
