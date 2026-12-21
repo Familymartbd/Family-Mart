@@ -4,6 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Family Mart Supermarket</title>
+  <meta property="og:type" content="product" />
+  <meta property="og:site_name" content="Family Mart Supermarket" />
+  <meta property="og:title" content="Family Mart Supermarket — Order Now" />
+  <meta property="og:description" content="ঘরে বসেই পান তাজা নিত্যপণ্য ও দ্রুত হোম ডেলিভারি। এখনই অর্ডার করুন!" />
   <meta name="theme-color" content="#006B6B" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -47,9 +51,9 @@
       </button>
 
       <div class="flex items-center gap-2">
-        <button type="button" onclick="openStaffLoginModal()" class="flex items-center gap-1.5 bg-brand-tealLight hover:bg-brand-teal hover:text-white text-brand-teal px-3 py-1.5 rounded-full text-xs font-bold transition">
+        <button type="button" id="header-customer-btn" onclick="openCustomerLoginModal()" class="flex items-center gap-1.5 bg-brand-tealLight hover:bg-brand-teal hover:text-white text-brand-teal px-3 py-1.5 rounded-full text-xs font-bold transition">
           <span>👤</span>
-          <span class="hidden sm:inline">Admin /</span> লগইন
+          <span id="header-customer-label">লগইন</span>
         </button>
         <button type="button" onclick="openCartModal()" class="relative bg-brand-green hover:bg-brand-greenDark text-white w-10 h-10 rounded-xl flex items-center justify-center shadow-sm transition">
           <span class="text-lg">🛍️</span>
@@ -209,7 +213,27 @@
     </div>
   </div>
 
-  <!-- Staff Login Modal -->
+  <!-- Customer Login Modal (Public) -->
+  <div id="customer-login-modal" class="hidden fixed inset-0 z-[80] bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-3xl shadow-2xl overflow-hidden animate-fadeIn">
+      <div class="px-5 py-4 bg-brand-teal text-white flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-sm">👤 কাস্টমার লগইন</h3>
+          <p class="text-[11px] text-white/80">মোবাইল নাম্বার ও ঠিকানা দিয়ে সহজে অর্ডার করুন</p>
+        </div>
+        <button type="button" onclick="closeCustomerLoginModal()" class="text-white/80 hover:text-white text-2xl leading-none">×</button>
+      </div>
+      <form onsubmit="saveCustomerProfile(event)" class="p-5 space-y-3 text-xs">
+        <input id="cust-login-name" required placeholder="আপনার পূর্ণ নাম *" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 outline-none focus:border-brand-teal" />
+        <input id="cust-login-phone" required type="tel" placeholder="মোবাইল নম্বর (যেমন: 018xxxxxxxx) *" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 outline-none focus:border-brand-teal" />
+        <textarea id="cust-login-address" required rows="2" placeholder="পূর্ণ ডেলিভারি ঠিকানা *" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 outline-none focus:border-brand-teal"></textarea>
+        <button type="submit" class="w-full bg-brand-green hover:bg-brand-greenDark text-white font-bold py-3 rounded-xl text-sm shadow-sm transition">লগইন / সেভ করুন</button>
+        <button type="button" id="cust-logout-btn" onclick="logoutCustomer()" class="hidden w-full bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold py-2.5 rounded-xl text-xs transition">লগআউট করুন</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Staff Login Modal (Private: Logo 5 taps / Footer 3 taps) -->
   <div id="staff-login-modal" class="hidden fixed inset-0 z-[80] bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-sm rounded-3xl shadow-2xl overflow-hidden animate-fadeIn">
       <div class="px-5 py-4 bg-brand-teal text-white flex items-center justify-between">
@@ -316,6 +340,31 @@
               </select>
               <button type="button" onclick="completePosSale()" class="w-full bg-brand-green hover:bg-brand-greenDark text-white font-bold py-3 rounded-xl text-xs shadow-sm transition">✅ বিল সম্পন্ন ও Invoice প্রিন্ট করুন</button>
             </div>
+          </div>
+
+          <!-- POS Product Return / Refund Box -->
+          <div class="lg:col-span-2 lg:col-start-4 bg-white p-4 rounded-2xl shadow-sm border border-rose-200/70 space-y-2.5 text-xs">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+              <h4 class="font-bold text-sm text-rose-700">↩️ POS প্রোডাক্ট রিটার্ন (Return)</h4>
+              <span class="text-[10px] font-bold bg-rose-50 text-rose-600 px-2 py-0.5 rounded-full">Stock + Refund</span>
+            </div>
+            <form onsubmit="processPosReturn(event)" class="space-y-2">
+              <input id="pos-return-order-id" type="text" placeholder="অর্ডার আইডি (যেমন: POS-1234 বা ORD-1234)" class="w-full px-3 py-2 rounded-xl border border-slate-200 outline-none focus:border-rose-500" />
+              <select id="pos-return-product" required class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white outline-none focus:border-rose-500 font-semibold"></select>
+              <div class="grid grid-cols-2 gap-2">
+                <input id="pos-return-qty" type="number" min="1" value="1" required placeholder="পরিমাণ *" class="w-full px-3 py-2 rounded-xl border border-slate-200 outline-none focus:border-rose-500" />
+                <select id="pos-return-payment" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white outline-none focus:border-rose-500 font-semibold">
+                  <option value="COD">Cash Refund</option>
+                  <option value="bKash">bKash</option>
+                  <option value="Nagad">Nagad</option>
+                  <option value="Rocket">Rocket</option>
+                  <option value="Bank">Bank Transfer</option>
+                </select>
+              </div>
+              <input id="pos-return-reason" type="text" placeholder="রিটার্নের কারণ (যেমন: মেয়াদ/ক্ষতিগ্রস্ত/পছন্দ হয়নি)" class="w-full px-3 py-2 rounded-xl border border-slate-200 outline-none focus:border-rose-500" />
+              <button type="submit" class="w-full bg-rose-600 hover:bg-rose-700 text-white font-bold py-2.5 rounded-xl text-xs shadow-sm transition">↩️ রিটার্ন সম্পন্ন করুন ও স্টক যোগ করুন</button>
+            </form>
+            <div id="pos-return-history" class="space-y-1.5 pt-2 border-t border-slate-100 max-h-40 overflow-y-auto"></div>
           </div>
         </div>
       </div>
@@ -498,6 +547,7 @@
     let activeCategory = 'সব';
     let currentBannerIndex = 0;
     let currentStaffSession = null;
+    let currentCustomer = loadCustomerProfile();
     let logoTapCount = 0;
     let footerTapCount = 0;
     let tapTimer = null;
@@ -546,16 +596,88 @@
       document.getElementById('header-logo-container').innerHTML = brandLogoSvg;
       document.getElementById('admin-logo-container').innerHTML = brandLogoSvg;
       document.getElementById('playstore-logo-preview').innerHTML = brandLogoSvg;
+      updateCustomerHeaderUI();
       renderHeroBanner();
       renderCategories();
       renderProducts();
       updateCartBadges();
+      checkSharedProductLink();
       setInterval(() => {
         if (appData.banners.length > 1) {
           currentBannerIndex = (currentBannerIndex + 1) % appData.banners.length;
           renderHeroBanner();
         }
       }, 5000);
+    }
+
+    function loadCustomerProfile() {
+      try {
+        const raw = localStorage.getItem('family_mart_customer_v1');
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function updateCustomerHeaderUI() {
+      const lbl = document.getElementById('header-customer-label');
+      if (!lbl) return;
+      lbl.textContent = currentCustomer ? (currentCustomer.name || currentCustomer.phone) : 'লগইন';
+    }
+
+    function openCustomerLoginModal() {
+      document.getElementById('cust-login-name').value = currentCustomer?.name || '';
+      document.getElementById('cust-login-phone').value = currentCustomer?.phone || '';
+      document.getElementById('cust-login-address').value = currentCustomer?.address || '';
+      document.getElementById('cust-logout-btn').classList.toggle('hidden', !currentCustomer);
+      document.getElementById('customer-login-modal').classList.remove('hidden');
+    }
+
+    function closeCustomerLoginModal() {
+      document.getElementById('customer-login-modal').classList.add('hidden');
+    }
+
+    function saveCustomerProfile(e) {
+      e.preventDefault();
+      currentCustomer = {
+        name: document.getElementById('cust-login-name').value.trim(),
+        phone: document.getElementById('cust-login-phone').value.trim(),
+        address: document.getElementById('cust-login-address').value.trim()
+      };
+      try { localStorage.setItem('family_mart_customer_v1', JSON.stringify(currentCustomer)); } catch (err) {}
+      updateCustomerHeaderUI();
+      closeCustomerLoginModal();
+      showToast('কাস্টমার লগইন সফল হয়েছে!');
+    }
+
+    function logoutCustomer() {
+      currentCustomer = null;
+      try { localStorage.removeItem('family_mart_customer_v1'); } catch (err) {}
+      updateCustomerHeaderUI();
+      closeCustomerLoginModal();
+      showToast('লগআউট করা হয়েছে');
+    }
+
+    function copyProductOrderLink(productId) {
+      const baseUrl = window.location.href.split('?')[0].split('#')[0];
+      const shareUrl = `${baseUrl}?product=${encodeURIComponent(productId)}`;
+      const temp = document.createElement('textarea');
+      temp.value = shareUrl;
+      document.body.appendChild(temp);
+      temp.select();
+      try { document.execCommand('copy'); showToast('পণ্যের Order Link কপি হয়েছে! ফেসবুকে পেস্ট করুন।'); }
+      catch (err) { showToast('লিংক কপি করা যায়নি।', 'error'); }
+      temp.remove();
+    }
+
+    function checkSharedProductLink() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const pid = params.get('product');
+        if (pid && appData.products.some(p => p.id === pid)) {
+          setTimeout(() => openProductDetail(pid), 250);
+        }
+      } catch (e) {}
     }
 
     function handleLogoTap() {
@@ -666,7 +788,10 @@
               ${p.oldPrice ? `<span class="text-xs text-slate-400 line-through mr-1">৳${p.oldPrice}</span>` : ''}
               <span class="text-xl font-extrabold text-brand-teal">৳${p.price}</span>
             </div>
-            <button type="button" onclick="addToCart('${p.id}'); closeProductDetail();" class="bg-brand-green hover:bg-brand-greenDark text-white font-bold text-xs px-5 py-2.5 rounded-xl shadow-sm">+ ব্যাগে যোগ করুন</button>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="copyProductOrderLink('${p.id}')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs px-3 py-2.5 rounded-xl">🔗 লিংক</button>
+              <button type="button" onclick="addToCart('${p.id}'); closeProductDetail();" class="bg-brand-green hover:bg-brand-greenDark text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow-sm">Order Now</button>
+            </div>
           </div>
         </div>
       `;
@@ -684,13 +809,15 @@
       showToast(`${p.name} ব্যাগে যুক্ত হয়েছে`);
     }
 
-    function updateCartBadges() {
-      const count = cart.reduce((s, i) => s + i.qty, 0);
-      document.getElementById('cart-badge-top').textContent = count;
-      document.getElementById('cart-badge-bottom').textContent = count;
+    function openCartModal() {
+      renderCartItems();
+      if (currentCustomer) {
+        if (!document.getElementById('cust-name').value) document.getElementById('cust-name').value = currentCustomer.name || '';
+        if (!document.getElementById('cust-phone').value) document.getElementById('cust-phone').value = currentCustomer.phone || '';
+        if (!document.getElementById('cust-address').value) document.getElementById('cust-address').value = currentCustomer.address || '';
+      }
+      document.getElementById('cart-modal').classList.remove('hidden');
     }
-
-    function openCartModal() { renderCartItems(); document.getElementById('cart-modal').classList.remove('hidden'); }
     function closeCartModal() { document.getElementById('cart-modal').classList.add('hidden'); }
 
     function renderCartItems() {
@@ -1044,6 +1171,89 @@
       document.getElementById('pos-cashier-name').textContent = currentStaffSession ? currentStaffSession.name : 'Super Admin';
       renderPosProducts();
       renderPosCart();
+      renderPosReturnOptions();
+      renderPosReturnHistory();
+    }
+
+    function renderPosReturnOptions() {
+      const sel = document.getElementById('pos-return-product');
+      if (!sel) return;
+      sel.innerHTML = appData.products.map(p =>
+        `<option value="${p.id}">${p.name} (${p.sku || p.id.toUpperCase()}) — ৳${p.price}</option>`
+      ).join('');
+    }
+
+    function renderPosReturnHistory() {
+      const box = document.getElementById('pos-return-history');
+      if (!box) return;
+      const returns = appData.orders.filter(o => o.type === 'RETURN');
+      if (!returns.length) {
+        box.innerHTML = '<p class="text-[11px] text-slate-400 text-center py-2">কোনো রিটার্ন রেকর্ড নেই।</p>';
+        return;
+      }
+      box.innerHTML = returns.slice(0, 6).map(r => `
+        <div class="bg-rose-50/70 border border-rose-100 rounded-xl p-2 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p class="font-bold text-rose-800 truncate">${r.id} • ${r.items[0]?.name || ''}</p>
+            <p class="text-[10px] text-slate-500">পরিমাণ: ${r.items[0]?.qty || 1} • ${r.payment} • ${r.handledBy || ''}</p>
+          </div>
+          <span class="font-extrabold text-rose-600 shrink-0">-৳${Math.abs(r.total)}</span>
+        </div>
+      `).join('');
+    }
+
+    function processPosReturn(e) {
+      e.preventDefault();
+      const prodId = document.getElementById('pos-return-product').value;
+      const qty = Math.max(1, Number(document.getElementById('pos-return-qty').value) || 1);
+      const refOrderId = document.getElementById('pos-return-order-id').value.trim();
+      const payment = document.getElementById('pos-return-payment').value;
+      const reason = document.getElementById('pos-return-reason').value.trim() || 'Customer Return';
+
+      const prod = appData.products.find(p => p.id === prodId);
+      if (!prod) { showToast('রিটার্ন করার মতো পণ্য পাওয়া যায়নি।', 'error'); return; }
+
+      if (typeof prod.stock === 'number') {
+        prod.stock += qty;
+      }
+
+      const refundAmount = (prod.price || 0) * qty;
+      const refundCost = (prod.cost || 0) * qty;
+      const cashier = currentStaffSession ? currentStaffSession.name : 'Super Admin';
+
+      const returnRecord = {
+        id: 'RET-' + Math.floor(1000 + Math.random() * 9000),
+        type: 'RETURN',
+        refOrderId: refOrderId || '-',
+        customer: refOrderId ? `Return (${refOrderId})` : 'Walk-in Return',
+        phone: '-',
+        address: `কারণ: ${reason}`,
+        payment,
+        trxId: '-',
+        status: 'Returned',
+        deliveryDate: new Date().toISOString().split('T')[0],
+        handledBy: cashier,
+        items: [{ id: prod.id, name: prod.name, price: prod.price, cost: prod.cost || 0, qty }],
+        total: -refundAmount,
+        totalCost: -refundCost,
+        createdAt: new Date().toLocaleString('bn-BD')
+      };
+
+      appData.orders.unshift(returnRecord);
+      saveData();
+
+      document.getElementById('pos-return-order-id').value = '';
+      document.getElementById('pos-return-qty').value = '1';
+      document.getElementById('pos-return-reason').value = '';
+
+      renderPosProducts();
+      renderProducts();
+      renderPosReturnHistory();
+      if (currentStaffSession && currentStaffSession.role === 'SUPER_ADMIN') {
+        renderAdminDashboard();
+      }
+      showToast(`রিটার্ন সম্পন্ন! স্টক +${qty} এবং রিফান্ড ৳${refundAmount}`);
+      openInvoiceModal(returnRecord.id);
     }
 
     function renderPosProducts() {
@@ -1203,8 +1413,8 @@
             <tbody>${o.items.map(i => `<tr class="border-b border-slate-100"><td class="py-1.5 font-semibold">${i.name}</td><td class="py-1.5 text-center">${i.qty}</td><td class="py-1.5 text-right font-bold">৳${i.price * i.qty}</td></tr>`).join('')}</tbody>
           </table>
           <div class="flex items-center justify-between pt-1 text-sm font-extrabold">
-            <span>সর্বমোট বিল (${o.payment}):</span>
-            <span class="text-brand-teal text-base">৳${o.total}</span>
+            <span>${o.total < 0 ? 'রিফান্ড / ফেরত' : 'সর্বমোট বিল'} (${o.payment}):</span>
+            <span class="${o.total < 0 ? 'text-rose-600' : 'text-brand-teal'} text-base">${o.total < 0 ? `-৳${Math.abs(o.total)}` : `৳${o.total}`}</span>
           </div>
           ${o.trxId && o.trxId !== '-' ? `<p class="text-right text-[10px] text-slate-500">TrxID: ${o.trxId}</p>` : ''}
           <p class="text-center text-[10px] font-bold text-brand-greenDark pt-1">ধন্যবাদ! আবার আসবেন — Family Mart Supermarket</p>
@@ -1272,6 +1482,7 @@
           </div>
           <div class="flex flex-col gap-1 shrink-0">
             <button type="button" onclick="openEditProductModal('${p.id}')" class="font-bold text-brand-teal bg-brand-tealLight px-2.5 py-1 rounded-lg">✏️ এডিট</button>
+            <button type="button" onclick="copyProductOrderLink('${p.id}')" class="font-bold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-lg">🔗 লিংক</button>
             <button type="button" onclick="openBarcodeModal('${p.id}')" class="font-bold text-slate-700 bg-slate-100 px-2.5 py-1 rounded-lg">📊 Barcode</button>
             <button type="button" onclick="deleteProduct('${p.id}')" class="font-bold text-rose-600 bg-rose-50 px-2.5 py-1 rounded-lg">মুছুন</button>
           </div>
